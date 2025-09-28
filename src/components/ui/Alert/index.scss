@@ -1,0 +1,85 @@
+@use "sass:color";
+
+//Defult
+$defuiltBg: rgb(29 31 32 / 71%);
+$defuiltColor: #c8c8c8;
+$defuiltBorder: #c8c8c8;
+
+//info
+$infoBorder: #646cff;
+$infoBg: rgba(100 108 255 / 8%);
+$infoColor: #bcc0ff;
+// success alert styles
+$successBorder: rgb(30, 95, 0);
+$successBg: rgba(75, 192, 29, 0.178);
+$successColor: #90ef8dfa;
+
+//error alert styles
+$borderColor: red;
+$errorBg: rgba(192, 29, 29, 0.178);
+$errorColor: #ef8d8dfa;
+//warning alert styles
+$waringBg: rgb(255 197 23 / 5%);
+$waringColor: #fcd253;
+$waringBorder: rgba(255, 197, 0, 0.7);
+
+@mixin alert($name, $borderColor, $bgColor, $color) {
+  .#{$name} {
+    margin: 1rem;
+    border: 2px dotted $borderColor;
+    background-color: $bgColor;
+    padding: 1.3rem;
+    border-radius: 0.8rem;
+    -webkit-border-radius: 0.8rem;
+    -moz-border-radius: 0.8rem;
+    -ms-border-radius: 0.8rem;
+    -o-border-radius: 0.8rem;
+    color: $color;
+
+    .alert-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .alert-title {
+        display: flex;
+        align-items: center;
+        h4 {
+          color: $color;
+          font-size: 1.2rem;
+          font-weight: 600;
+        }
+      }
+      span {
+        display: flex;
+      }
+      span svg {
+        margin-right: 0.6rem;
+      }
+      .close {
+        // border: 1px solid white;
+        cursor: pointer;
+      }
+    }
+    p {
+      color: $color;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    a {
+      color: color.adjust($color, $lightness: -10%);
+      font-weight: 900;
+      transition: 0.3s;
+      &:hover {
+        color: color.adjust($color, $lightness: -20%);
+      }
+    }
+  }
+}
+@include alert("alert-defuilt", $defuiltBorder, $defuiltBg, $defuiltColor);
+@include alert("alert-error", $borderColor, $errorBg, $errorColor);
+@include alert("alert-success", $successBorder, $successBg, $successColor);
+@include alert("alert-warning", $waringBorder, $waringBg, $waringColor);
+@include alert("alert-info", $infoBorder, $infoBg, $infoColor);
